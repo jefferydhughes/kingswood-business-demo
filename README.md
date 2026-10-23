@@ -1,3 +1,4 @@
+
 # Kingswood University digital enrollment platform
 
 A Next.js and TypeScript application for Kingswood University in Sussex, New Brunswick,
