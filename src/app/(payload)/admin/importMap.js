@@ -22,9 +22,12 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { TutorialLink as TutorialLink_57d671648db4b7d7b9c3e4bdd0d8bfdd } from '../../../components/admin/TutorialLink'
 import { DashboardLinks as DashboardLinks_9cc9e2307c92e28d8a7079951f0dc986 } from '../../../components/admin/DashboardLinks'
 import { SitePagesNav as SitePagesNav_41fad6bf8073a31e9b3f4034643cc622 } from '../../../components/admin/SitePagesNav'
+import { GuidedTour as GuidedTour_073ee5ef8463ea68fcfe2ea209a3f443 } from '../../../components/admin/GuidedTour'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
+import { TutorialView as TutorialView_d1bbbeeaf138ed8fac7a72a5b12b68e4 } from '../../../components/admin/TutorialView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -53,8 +56,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/TutorialLink#TutorialLink": TutorialLink_57d671648db4b7d7b9c3e4bdd0d8bfdd,
   "/components/admin/DashboardLinks#DashboardLinks": DashboardLinks_9cc9e2307c92e28d8a7079951f0dc986,
   "/components/admin/SitePagesNav#SitePagesNav": SitePagesNav_41fad6bf8073a31e9b3f4034643cc622,
+  "/components/admin/GuidedTour#GuidedTour": GuidedTour_073ee5ef8463ea68fcfe2ea209a3f443,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
+  "/components/admin/TutorialView#TutorialView": TutorialView_d1bbbeeaf138ed8fac7a72a5b12b68e4,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

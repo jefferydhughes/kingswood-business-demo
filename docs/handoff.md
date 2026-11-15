@@ -1,6 +1,6 @@
 # Project handoff
 
-**Updated:** October 23, 2026 (America/Halifax)
+**Updated:** November 15, 2026 (America/Moncton)
 **Scope:** Demo build for stakeholder review. Salesforce access is not available.
 **Branch:** `main`. Deployed and verified at `de87c22`; CMS work pushed through `27a3a94`.
 **Deployment:** https://kingswood-business-demo.vercel.app, Vercel project `prj_tzKBiRauI2e139Ggn2Rv1QM0ODqU`.
@@ -142,6 +142,15 @@ this application, not an outside service, so there is no payloadcms.com account 
 and nothing to sign up for. Accounts live in Kingswood's own Supabase database and are
 created from inside the admin, under People with access.
 
+**Getting started.** The first time anyone signs in, a guided tour opens by itself and
+steps through eleven points across the dashboard and a page document, highlighting one
+control at a time. It can be dismissed at any step and does not reappear on its own. After
+that it is relaunched from **Take the tour** on the dashboard or from the tutorial.
+
+**The tutorial** sits at the bottom of the left menu, on every screen, at `/admin/tutorial`.
+It covers the same ground in writing: the draft and publish cycle, live preview, links and
+pictures, what is fixed and why, and what each role may do.
+
 **What an editor sees.**
 
 - **Start here**, at the top of the dashboard: the four pages by name with their publication
@@ -278,6 +287,11 @@ file replaces, and `hotfix/cms-production-guard` may bear on the database proble
 - Editing aids: dashboard panel, navigation list and page switcher rendered in a browser for
   a signed-in administrator in light and dark themes; selecting another page in the switcher
   opened that document.
+- Guided tour: all eleven steps walked in a browser, including the move from the dashboard to
+  a page document and back; nine of eleven steps found their target and highlighted it, the
+  other two are deliberately centred. Verified that it opens by itself only once, that Escape
+  and Skip close it, that it relaunches from the dashboard and the tutorial, and that the card
+  stays inside the viewport at 390px.
 - Not tested: real email delivery through Resend, any Salesforce path, image upload to Vercel
   Blob, and the migration against the production database.
 
@@ -292,6 +306,18 @@ exact checks and their results, blockers with owners, one exact next action, and
 deployment commit. Keep secrets and prospect data out of this file.
 
 ## 12. Session log
+
+### 2026-11-15
+
+- Added the tutorial at `/admin/tutorial`, linked from the bottom of the left menu, and a
+  guided tour that spans the dashboard and a page document.
+- The tour points at Payload's own controls, including the live preview toggle and the
+  publish controls, so it depends on their markup. Every step fails soft: a target that
+  cannot be found within five seconds shows the step centred instead of stopping the tour.
+  Worth re-walking the tour after any Payload upgrade.
+- Whether the tour has been seen is stored per browser, so a second machine will be offered
+  it again. That is the better failure for a demo, and it is cheap to change later by moving
+  the flag onto the user record.
 
 ### 2026-10-23
 

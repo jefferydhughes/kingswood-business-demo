@@ -48,7 +48,21 @@ export default buildConfig({
      */
     components: {
       beforeNavLinks: ["/components/admin/SitePagesNav#SitePagesNav"],
+      afterNavLinks: ["/components/admin/TutorialLink#TutorialLink"],
       beforeDashboard: ["/components/admin/DashboardLinks#DashboardLinks"],
+      /**
+       * The tour has to survive moving between the dashboard and a page
+       * document, so it is mounted once around the whole admin rather than
+       * per view.
+       */
+      providers: ["/components/admin/GuidedTour#GuidedTour"],
+      views: {
+        tutorial: {
+          Component: "/components/admin/TutorialView#TutorialView",
+          path: "/tutorial",
+          exact: true,
+        },
+      },
     },
   },
   collections: [Users, Media, Pages, Programs, Redirects],

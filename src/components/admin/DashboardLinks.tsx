@@ -3,6 +3,7 @@ import type { ServerProps } from "payload";
 import { hasRole } from "@/access/cms";
 
 import { loadPageEntries } from "./page-entries";
+import { TourButton } from "./TourButton";
 
 /**
  * A "start here" panel above the default dashboard cards.
@@ -94,10 +95,18 @@ export async function DashboardLinks({ payload, user }: ServerProps) {
         </div>
       </div>
 
-      <p className="kw-start__note">
-        Changes save as a draft first. Open a page, use the eye icon to see it beside the
-        form, then publish when it reads the way you want.
-      </p>
+      <div className="kw-start__footer">
+        <p className="kw-start__note">
+          Changes save as a draft first. Open a page, use the eye icon to see it beside the
+          form, then publish when it reads the way you want.
+        </p>
+        <div className="kw-start__actions">
+          <TourButton>Take the tour</TourButton>
+          <a className="kw-start__help" href={`${adminRoute}/tutorial`}>
+            Read the tutorial
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

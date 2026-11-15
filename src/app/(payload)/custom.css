@@ -128,7 +128,272 @@
 }
 
 .kw-start__note {
-  margin: var(--base) 0 0;
+  flex: 1 1 20rem;
+  margin: 0;
   font-size: 0.8rem;
   color: var(--theme-elevation-600);
+}
+
+/* Tutorial link, pinned under the navigation */
+.kw-tutorial-link {
+  margin-top: calc(var(--base) * 0.75);
+  padding-top: calc(var(--base) * 0.75);
+  border-top: 1px solid var(--theme-elevation-100);
+}
+
+.kw-tutorial-link__anchor {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.4);
+  padding: calc(var(--base) * 0.25) 0;
+  color: var(--theme-elevation-800);
+  text-decoration: none;
+}
+
+.kw-tutorial-link__anchor:hover,
+.kw-tutorial-link__anchor:focus-visible {
+  text-decoration: underline;
+}
+
+.kw-tutorial-link__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Tutorial page */
+.kw-doc {
+  max-width: 46rem;
+  margin: 0 0 calc(var(--base) * 2);
+}
+
+.kw-doc__header {
+  margin-bottom: calc(var(--base) * 1.5);
+  padding-bottom: var(--base);
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.kw-doc__title {
+  margin: 0 0 calc(var(--base) * 0.5);
+}
+
+.kw-doc__lede {
+  margin: 0 0 var(--base);
+  font-size: 1.05rem;
+  color: var(--theme-elevation-700);
+}
+
+.kw-doc__section {
+  margin-bottom: calc(var(--base) * 1.5);
+}
+
+.kw-doc__section h2 {
+  margin: 0 0 calc(var(--base) * 0.5);
+  font-size: 1.05rem;
+}
+
+.kw-doc__section p {
+  margin: 0 0 calc(var(--base) * 0.5);
+  line-height: 1.6;
+  color: var(--theme-elevation-800);
+}
+
+.kw-doc__steps,
+.kw-doc__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+  color: var(--theme-elevation-800);
+}
+
+.kw-doc__steps li,
+.kw-doc__list li {
+  margin-bottom: calc(var(--base) * 0.25);
+}
+
+.kw-doc code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-100);
+  font-size: 0.9em;
+}
+
+.kw-doc__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.5);
+  padding-top: var(--base);
+  border-top: 1px solid var(--theme-elevation-100);
+}
+
+.kw-doc__cta {
+  color: var(--theme-text);
+}
+
+/* Tour launch buttons */
+.kw-tour-button {
+  padding: calc(var(--base) * 0.35) calc(var(--base) * 0.8);
+  border: 1px solid transparent;
+  border-radius: var(--style-radius-s);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.kw-tour-button--primary {
+  background: var(--theme-elevation-800);
+  color: var(--theme-elevation-0);
+}
+
+.kw-tour-button--quiet {
+  border-color: var(--theme-elevation-200);
+  background: transparent;
+  color: var(--theme-elevation-800);
+}
+
+.kw-tour-button:hover {
+  opacity: 0.9;
+}
+
+/* Guided tour */
+.kw-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.kw-tour__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 23, 34, 0.55);
+}
+
+/* With a highlight on screen the dimming comes from the spot's shadow, so the
+   scrim only has to catch clicks. */
+.kw-tour__scrim--clear {
+  background: transparent;
+}
+
+.kw-tour__spot {
+  position: fixed;
+  border-radius: var(--style-radius-m);
+  box-shadow:
+    0 0 0 2px var(--theme-elevation-0),
+    0 0 0 9999px rgba(6, 23, 34, 0.55);
+  pointer-events: none;
+  transition:
+    top 0.18s ease,
+    left 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+}
+
+.kw-tour__card {
+  position: fixed;
+  padding: var(--base);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+  background: var(--theme-elevation-0);
+  box-shadow: 0 12px 32px rgba(6, 23, 34, 0.28);
+  transition:
+    top 0.18s ease,
+    left 0.18s ease;
+}
+
+.kw-tour__card:focus {
+  outline: none;
+}
+
+.kw-tour__count {
+  margin: 0 0 calc(var(--base) * 0.25);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+.kw-tour__title {
+  margin: 0 0 calc(var(--base) * 0.4);
+  font-size: 1.05rem;
+}
+
+.kw-tour__body {
+  margin: 0 0 var(--base);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--theme-elevation-700);
+}
+
+.kw-tour__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--base) * 0.5);
+}
+
+.kw-tour__moves {
+  display: flex;
+  gap: calc(var(--base) * 0.4);
+}
+
+.kw-tour__skip,
+.kw-tour__back,
+.kw-tour__next {
+  padding: calc(var(--base) * 0.3) calc(var(--base) * 0.7);
+  border: 1px solid transparent;
+  border-radius: var(--style-radius-s);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.kw-tour__skip {
+  background: transparent;
+  color: var(--theme-elevation-500);
+}
+
+.kw-tour__back {
+  border-color: var(--theme-elevation-200);
+  background: transparent;
+  color: var(--theme-elevation-800);
+}
+
+.kw-tour__next {
+  background: var(--theme-elevation-800);
+  color: var(--theme-elevation-0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-tour__spot,
+  .kw-tour__card {
+    transition: none;
+  }
+}
+
+.kw-start__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--base);
+  margin-top: var(--base);
+}
+
+.kw-start__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.6);
+}
+
+.kw-start__help {
+  font-size: 0.85rem;
+  color: var(--theme-text);
 }
