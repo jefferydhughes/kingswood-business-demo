@@ -25,7 +25,7 @@ export async function DashboardLinks({ payload, user }: ServerProps) {
       <h2 className="kw-start__heading">Start here</h2>
 
       <div className="kw-start__grid">
-        <div className="kw-start__group">
+        <div className="kw-start__group kw-start__group--pages">
           <h3 className="kw-start__subheading">Edit a page</h3>
           {pages ? (
             <ul className="kw-start__list">
@@ -45,8 +45,14 @@ export async function DashboardLinks({ payload, user }: ServerProps) {
           )}
         </div>
 
-        <div className="kw-start__group">
-          <h3 className="kw-start__subheading">Site-wide</h3>
+        {/*
+          Site-wide settings, programs and images are not read by the public site
+          yet, so a publisher who changed them would see nothing happen. Shown to
+          administrators only until the site uses them.
+        */}
+        {isAdministrator ? (
+        <div className="kw-start__group kw-start__group--sitewide">
+          <h3 className="kw-start__subheading">Site-wide (administrators)</h3>
           <ul className="kw-start__list">
             <li>
               <a href={`${adminRoute}/globals/site-settings`}>Site settings</a>
@@ -63,15 +69,14 @@ export async function DashboardLinks({ payload, user }: ServerProps) {
             <li>
               <a href={`${adminRoute}/collections/programs`}>Programs</a>
             </li>
-            {isAdministrator ? (
-              <li>
-                <a href={`${adminRoute}/collections/users`}>People with access</a>
-              </li>
-            ) : null}
+            <li>
+              <a href={`${adminRoute}/collections/users`}>People with access</a>
+            </li>
           </ul>
         </div>
+        ) : null}
 
-        <div className="kw-start__group">
+        <div className="kw-start__group kw-start__group--site">
           <h3 className="kw-start__subheading">See the site</h3>
           <ul className="kw-start__list">
             <li>
@@ -85,12 +90,14 @@ export async function DashboardLinks({ payload, user }: ServerProps) {
                 Encounter 2026
               </a>
             </li>
-            <li>
-              <a href="/demo/inquiries" rel="noreferrer" target="_blank">
-                Demo enquiries
-              </a>
-              <span className="kw-start__meta">Form submissions in this demo</span>
-            </li>
+            {isAdministrator ? (
+              <li>
+                <a href="/demo/inquiries" rel="noreferrer" target="_blank">
+                  Demo enquiries
+                </a>
+                <span className="kw-start__meta">Recent form tests, may be empty</span>
+              </li>
+            ) : null}
           </ul>
         </div>
       </div>

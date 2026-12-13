@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { draftMode } from "next/headers";
+
+import { DraftBanner } from "@/components/DraftBanner";
+import { LivePreviewListener } from "@/components/LivePreviewListener";
 import "./globals.css";
 
 /**
@@ -30,11 +34,27 @@ export const metadata: Metadata = {
   description: "Personal, practical, purpose-driven Christian education.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+async function isDraftMode(): Promise<boolean> {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    // draftMode() throws outside a request scope, such as at build time.
+    return false;
+  }
+}
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const draft = await isDraftMode();
   return (
     <html lang="en">
       <body className={`${bodyFont.variable} ${displayFont.variable}`}>
         <a className="skip-link" href="#main-content">Skip to main content</a>
+        {draft ? (
+          <>
+            <DraftBanner />
+            <LivePreviewListener />
+          </>
+        ) : null}
         {children}
       </body>
     </html>

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 
-import { administrators, hasRole } from "@/access/cms";
+import { administrators, hasRole, hiddenFromNonAdministrators } from "@/access/cms";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -10,6 +10,9 @@ export const Users: CollectionConfig = {
     lockTime: 10 * 60 * 1000,
   },
   admin: {
+    // Non-administrators can only ever see their own record, which they reach
+    // from the account menu, so the list adds nothing for them.
+    hidden: hiddenFromNonAdministrators,
     defaultColumns: ["email", "roles", "updatedAt"],
     useAsTitle: "email",
   },

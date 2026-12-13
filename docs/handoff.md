@@ -160,14 +160,18 @@ pictures, what is fixed and why, and what each role may do.
 - **A page switcher** above the save controls on any page, for moving between pages without
   returning to a list.
 - **Live preview**, the eye icon beside the publish button: the real page beside the form,
-  updating as fields change, at phone, tablet and desktop widths.
+  refreshing a couple of seconds after typing stops (each autosave), at phone, tablet and
+  desktop widths. A red bar on the public pages, with a "Leave draft view" link, shows when
+  a browser is still in draft mode after previewing.
 - **Draft and publish.** Every change saves as a draft first and is invisible to visitors
   until published. Version history is kept, so an earlier version can be restored.
 
 **What an editor can change.** Every word on the four university pages: headlines,
-introductions, cards, calls to action, page titles and descriptions. Also the header
-navigation, the footer and site settings. Images upload to the Media library once the Vercel
-Blob store exists and `BLOB_READ_WRITE_TOKEN` is set.
+introductions, cards, calls to action, page titles and descriptions. That is all a
+Publisher sees in the admin. Header navigation, footer, site settings, programs, media and
+redirects exist in the CMS but the public site does not read them yet, so they are visible to
+administrators only (December 13 fix). Scheduled publishing is off because nothing runs the
+schedule.
 
 **What an editor cannot change, by design.** Page layout, colours, type and spacing. Those
 come from the brand guide, and the contrast work behind them is what keeps the site
@@ -231,9 +235,9 @@ message drops the demonstration notice. Until configured, the demo capture conti
   email from students as young as Grade 10. There is no retention period, no deletion path
   and no published policy. Confirm with Kingswood's privacy officer or counsel before it is
   used outside a demonstration.
-- **Vercel sign-in protection** is enabled for all but custom domains, so the `.vercel.app`
-  link asks viewers for a Vercel login. Fine for recording. It must change, or a custom
-  domain must be attached, before a link is shared with anyone outside the team.
+- **Vercel sign-in protection** is set to "all except custom domains". On December 13 the
+  production address, kingswood-business-demo.vercel.app, opened without a Vercel login,
+  while per-deployment preview links still require one. Share only the production address.
 - **Cost figures are unverified.** From `kingswood.edu/?p=190`, retrieved October 11, 2026,
   with no academic year stated on the source page.
 - **No accreditation claim appears anywhere**, and none may be added. ACBSP was chosen; a

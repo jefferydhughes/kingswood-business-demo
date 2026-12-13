@@ -68,9 +68,15 @@ export async function TutorialView({ initPageResult }: AdminViewServerProps) {
           <h2>Seeing it before anyone else does</h2>
           <p>
             The eye icon beside the publish button opens live preview: the real page on the
-            right, the form on the left, updating as you type. The dropdown above it
+            right, the form on the left. The page refreshes a couple of seconds after you
+            stop typing, once your draft has saved itself. The dropdown above it
             switches between phone, tablet and desktop widths. Most visitors arrive on a
             phone, so it is worth looking at that width before publishing.
+          </p>
+          <p>
+            After using preview, your own browser may keep showing drafts on the live
+            pages. A red bar at the top of the page says so whenever that is the case.
+            Press <strong>Leave draft view</strong> on it to see exactly what visitors see.
           </p>
         </section>
 
@@ -84,7 +90,7 @@ export async function TutorialView({ initPageResult }: AdminViewServerProps) {
         </section>
 
         <section className="kw-doc__section">
-          <h2>Links and pictures</h2>
+          <h2>Links</h2>
           <p>
             A link to another page on this site starts with a slash, for example{" "}
             <code>/admissions</code>. A link to a point further down the same page starts
@@ -92,20 +98,16 @@ export async function TutorialView({ initPageResult }: AdminViewServerProps) {
             beginning with <code>https://</code>, and its label should say so, because the
             two sites look different and visitors notice.
           </p>
-          <p>
-            Pictures are uploaded once to <strong>Images and files</strong>, then chosen on
-            a page. Give every picture a description when you upload it. It is read aloud
-            to visitors using a screen reader and shown if the picture fails to load.
-          </p>
         </section>
 
         <section className="kw-doc__section">
           <h2>What is not editable, and why</h2>
           <p>
-            Layout, colour, type and spacing are fixed. They come from the brand guide, and
+            Layout, colour, type, spacing and pictures are fixed. They come from the brand guide, and
             the colour combinations have been checked for contrast so the site stays legible
             to people with low vision. An editor cannot change those by accident, which is
-            deliberate. Layout changes are a development request.
+            deliberate. Layout and picture changes are a development request, and so are
+            the site header, the footer and the program listings.
           </p>
         </section>
 

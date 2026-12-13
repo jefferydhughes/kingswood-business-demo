@@ -397,3 +397,24 @@ body:has(.mobile-actions) .footer { padding-bottom:6rem; }
 @media (min-width:64rem) {
   .enc-hero-grid { grid-template-columns:1.25fr .75fr; gap:4rem; }
 }
+
+/* Draft mode notice. Only rendered while this browser is viewing unpublished drafts. */
+.draft-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .6rem 1rem;
+  background: #972e2d;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+.draft-banner p { margin: 0; }
+.draft-banner__exit {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.draft-banner__exit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

@@ -99,7 +99,11 @@ export const Pages: CollectionConfig = {
     afterDelete: [revalidatePageAfterDelete],
   },
   versions: {
-    drafts: { autosave: true, schedulePublish: true },
+    /**
+     * schedulePublish stays off: it queues a job, and this deployment has no
+     * job runner, so a scheduled publish would silently never happen.
+     */
+    drafts: { autosave: true },
     maxPerDoc: 50,
   },
   fields: [

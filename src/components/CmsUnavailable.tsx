@@ -29,15 +29,15 @@ export function CmsUnavailable() {
           Kingswood University
         </p>
         <h1 style={{ margin: "0 0 1.25rem", fontSize: "clamp(1.9rem, 5vw, 2.6rem)", lineHeight: 1.1, letterSpacing: "-.02em" }}>
-          The content system is not connected.
+          Editing is temporarily unavailable.
         </h1>
         <p style={{ margin: "0 0 1rem", color: palette.warm, fontSize: "1.05rem" }}>
-          The editing interface is part of this build, but this deployment has no database behind it, so it cannot start.
-          The public site does not depend on it and every page is still available.
+          The editing system cannot reach its database right now, so it cannot open. The
+          public site is not affected, and every page is still available to visitors.
         </p>
         <p style={{ margin: "0 0 1.75rem", color: palette.warm, fontSize: "1.05rem" }}>
-          Connecting a database and restoring editor access is a scoped piece of work. It is recorded in the project
-          handoff document, along with what has to follow it before the site becomes editable.
+          Try again in a few minutes. This page checks again every minute and opens the editor as soon as the database
+          answers. If it is still showing later today, let the site administrator know.
         </p>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- the Payload admin is a separate document tree from the public app, so a full navigation is correct here. */}
         <a

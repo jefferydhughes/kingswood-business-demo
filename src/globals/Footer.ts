@@ -1,9 +1,11 @@
 import type { GlobalConfig } from "payload";
 
-import { authenticated, publishers } from "@/access/cms";
+import { authenticated, hiddenFromNonAdministrators, publishers } from "@/access/cms";
 
 export const Footer: GlobalConfig = {
   slug: "footer",
+  // Nothing on the public site reads this yet, so only administrators see it.
+  admin: { hidden: hiddenFromNonAdministrators },
   access: {
     read: () => true,
     readVersions: authenticated,

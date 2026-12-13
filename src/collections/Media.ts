@@ -1,10 +1,11 @@
 import type { CollectionConfig } from "payload";
 
-import { editors, publishers } from "@/access/cms";
+import { editors, hiddenFromNonAdministrators, publishers } from "@/access/cms";
 
 export const Media: CollectionConfig = {
   slug: "media",
-  admin: { useAsTitle: "alt" },
+  // No page has an image field yet, so an upload would appear nowhere. Administrators only.
+  admin: { useAsTitle: "alt", hidden: hiddenFromNonAdministrators },
   access: {
     create: editors,
     delete: publishers,

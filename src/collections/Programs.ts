@@ -4,12 +4,14 @@ import {
   editors,
   editorsForDraftsPublishersForPublishing,
   publishedOrAuthenticated,
+  hiddenFromNonAdministrators,
   publishers,
 } from "@/access/cms";
 
 export const Programs: CollectionConfig = {
   slug: "programs",
-  admin: { useAsTitle: "title" },
+  // Nothing on the public site reads programs yet, so only administrators see them.
+  admin: { useAsTitle: "title", hidden: hiddenFromNonAdministrators },
   access: {
     create: editorsForDraftsPublishersForPublishing,
     delete: publishers,
@@ -18,7 +20,7 @@ export const Programs: CollectionConfig = {
     update: editorsForDraftsPublishersForPublishing,
   },
   versions: {
-    drafts: { autosave: true, schedulePublish: true },
+    drafts: { autosave: true },
     maxPerDoc: 50,
   },
   fields: [

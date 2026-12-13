@@ -1,10 +1,12 @@
 import type { CollectionConfig } from "payload";
 
-import { publishers } from "@/access/cms";
+import { hiddenFromNonAdministrators, publishers } from "@/access/cms";
 
 export const Redirects: CollectionConfig = {
   slug: "redirects",
   admin: {
+    // The site does not apply these yet, so only administrators see them.
+    hidden: hiddenFromNonAdministrators,
     defaultColumns: ["from", "to", "statusCode", "updatedAt"],
     useAsTitle: "from",
   },

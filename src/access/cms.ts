@@ -29,5 +29,13 @@ export const publishers: Access = ({ req }) =>
 export const administrators: Access = ({ req }) =>
   hasRole(req.user, ["administrator"]);
 
+/**
+ * For admin.hidden. Hides a collection or global from everyone but
+ * administrators, for parts of the CMS the public site does not read yet. A
+ * publisher who changed them would see nothing happen on the site.
+ */
+export const hiddenFromNonAdministrators = ({ user }: { user: unknown }) =>
+  !hasRole(user, ["administrator"]);
+
 export const publishedOrAuthenticated: Access = ({ req }) =>
   req.user ? true : { _status: { equals: "published" } };

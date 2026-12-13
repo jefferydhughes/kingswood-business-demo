@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { getPayload } from "payload";
+import config from "@payload-config";
+
+import { hasRole } from "@/access/cms";
 import { listDemoInquiries } from "@/lib/forms/demo-store";
 import { notifierConfigured } from "@/lib/forms/notify";
 import { createSalesforceAdapter } from "@/lib/integrations/salesforce";
@@ -19,8 +24,25 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function DemoInquiries() {
+/**
+ * The captures are real names and email addresses typed into the form, so the
+ * page is for signed-in CMS administrators only. Anyone else, including a
+ * signed-out visitor or a database that cannot be reached, gets a 404.
+ */
+async function viewerIsAdministrator(): Promise<boolean> {
+  if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) return false;
+  try {
+    const payload = await getPayload({ config });
+    const { user } = await payload.auth({ headers: await headers() });
+    return hasRole(user, ["administrator"]);
+  } catch {
+    return false;
+  }
+}
+
+export default async function DemoInquiries() {
   if (createSalesforceAdapter() || notifierConfigured()) notFound();
+  if (!(await viewerIsAdministrator())) notFound();
 
   const captures = listDemoInquiries();
 
@@ -38,7 +60,8 @@ export default function DemoInquiries() {
           </p>
           <p className="footnote-dark">
             This page exists only while no CRM and no email channel are configured, and it disappears as soon as one is.
-            Records are held in the memory of a single server instance, so they are lost on restart and this is not a store
+            Records are held in the memory of a single server instance, so a submission made a moment ago can be missing
+            here when this page is served by a different instance, and all of them are lost on restart. This is not a store
             of record. A durable inquiry table is named as a launch requirement in the handoff document.
           </p>
 
